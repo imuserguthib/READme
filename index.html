@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ScanIt — Web Vulnerability Scanner v0.0.1. Lightweight modular web vulnerability scanner detecting SQL Injection, XSS, insecure HTTP headers, and exposed admin panels.">
+  <title>ScanIt — Web Vulnerability Scanner v0.0.1 Installation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #000;
+      --color-bg: #ffffff;
+      --color-text: #333333;
+      --color-border: #e0e0e0;
+      --color-accent: #007acc;
+      --color-code-bg: #f5f5f5;
+      --color-code-border: #d0d0d0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background-color: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--color-text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.25rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .nav-links a.active {
+      color: var(--color-accent);
+      border-bottom-color: var(--color-accent);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 0.4rem;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background-color: var(--color-primary);
+      transition: all 0.3s;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(8px, -8px);
+    }
+
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 3rem;
+      padding: 3rem 1.5rem;
+    }
+
+    .content {
+      grid-column: 1;
+    }
+
+    aside {
+      grid-column: 2;
+    }
+
+    .title-section {
+      margin-bottom: 3rem;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .version-badge {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: white;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .developer-info {
+      font-size: 0.9rem;
+      color: #666;
+      margin-top: 0.5rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    section:target {
+      animation: highlight 1s ease-out;
+    }
+
+    @keyframes highlight {
+      0% {
+        background-color: #fffacd;
+      }
+      100% {
+        background-color: transparent;
+      }
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      margin-top: 2rem;
+      scroll-margin-top: 5rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .code-block {
+      background-color: var(--color-code-bg);
+      border: 1px solid var(--color-code-border);
+      border-radius: 0.4rem;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+
+    .code-block code {
+      color: var(--color-text);
+      white-space: pre;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background-color: var(--color-primary);
+      color: white;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.3rem;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: background-color 0.2s;
+    }
+
+    .copy-btn:hover {
+      background-color: #555;
+    }
+
+    .copy-btn.copied {
+      background-color: #28a745;
+    }
+
+    .platform-label {
+      display: inline-block;
+      background-color: var(--color-border);
+      padding: 0.3rem 0.6rem;
+      border-radius: 0.3rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #666;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .sidebar-section {
+      background-color: var(--color-code-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 0.4rem;
+      padding: 1.2rem;
+    }
+
+    .sidebar-section h3 {
+      margin-top: 0;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar-btn {
+      display: inline-block;
+      width: 100%;
+      background-color: var(--color-primary);
+      color: white;
+      padding: 0.7rem 1rem;
+      border-radius: 0.3rem;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin-bottom: 0.5rem;
+    }
+
+    .sidebar-btn:hover {
+      background-color: #555;
+    }
+
+    .sidebar-text {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #666;
+    }
+
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding: 2rem 1.5rem;
+      margin-top: 3rem;
+      background-color: var(--color-code-bg);
+      text-align: center;
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .toc {
+      background-color: var(--color-code-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 0.4rem;
+      padding: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .toc h3 {
+      margin-top: 0;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .toc ul {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .toc li {
+      margin-bottom: 0.5rem;
+    }
+
+    .toc a {
+      color: var(--color-accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    .changelog {
+      background-color: var(--color-code-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 0.4rem;
+      padding: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .changelog h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .changelog p {
+      margin-bottom: 0;
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .responsible-note {
+      background-color: #fff3cd;
+      border-left: 4px solid #ffc107;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2rem 1rem;
+      }
+
+      aside {
+        grid-column: 1;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background-color: var(--color-bg);
+        border-bottom: 1px solid var(--color-border);
+        padding: 1rem 0;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 0.75rem 1.5rem;
+        border-bottom: none;
+        display: block;
+      }
+
+      .nav-links a.active {
+        background-color: var(--color-code-bg);
+        border-left: 3px solid var(--color-accent);
+        padding-left: calc(1.5rem - 3px);
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .version-badge {
+        font-size: 0.65rem;
+      }
+
+      main {
+        padding: 1.5rem 1rem;
+      }
+
+      nav {
+        padding: 1rem;
+      }
+
+      .sidebar {
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#" class="nav-brand">ScanIt</a>
+      <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#overview" class="nav-link active">Overview</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#installation" class="nav-link">Installation</a></li>
+        <li><a href="#usage" class="nav-link">Usage</a></li>
+        <li><a href="#license" class="nav-link">License</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="content">
+      <div class="title-section">
+        <h1>ScanIt <span class="version-badge">v0.0.1</span></h1>
+        <p style="font-size: 1.1rem; color: #666;">Web Vulnerability Scanner</p>
+        <div class="developer-info">
+          <strong>Developers:</strong> Parag Malvi & Pushpraj Singh Jhala<br>
+          <strong>Institute:</strong> IPS Academy — Department of Cybersecurity
+        </div>
+      </div>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>ScanIt is a lightweight and modular web vulnerability scanner that detects common web application flaws such as SQL Injection, Cross Site Scripting (XSS), insecure HTTP headers, and exposed admin panels.</p>
+      </section>
+
+      <section id="features">
+        <h2>Features</h2>
+        <ul>
+          <li>SQL Injection Detection (Error-based, Time-based)</li>
+          <li>Cross Site Scripting (XSS) Scanner</li>
+          <li>HTTP Security Headers Analyzer</li>
+          <li>Admin Panel Exposure Detection</li>
+          <li>Modular Codebase for Future Expansion</li>
+          <li>Output-ready structure for report saving</li>
+        </ul>
+      </section>
+
+      <section id="installation">
+        <h2>Installation</h2>
+        
+        <h3>Linux / macOS</h3>
+        <div class="code-block">
+          <button class="copy-btn" data-code="git clone https://github.com/paragishere/ScanIt.git
+cd ScanIt
+sudo apt install python3-venv
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt">Copy</button>
+          <code>git clone https://github.com/paragishere/ScanIt.git
+cd ScanIt
+sudo apt install python3-venv
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt</code>
+        </div>
+
+        <h3>Windows</h3>
+        <div class="code-block">
+          <button class="copy-btn" data-code="git clone https://github.com/paragishere/ScanIt.git
+cd ScanIt
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt">Copy</button>
+          <code>git clone https://github.com/paragishere/ScanIt.git
+cd ScanIt
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt</code>
+        </div>
+      </section>
+
+      <section id="usage">
+        <h2>Usage</h2>
+        <div class="code-block">
+          <button class="copy-btn" data-code="python scanner.py https://example.com">Copy</button>
+          <code>python scanner.py https://example.com</code>
+        </div>
+        <p>Replace <code style="background-color: var(--color-code-bg); padding: 0.2rem 0.4rem; border-radius: 0.2rem;">https://example.com</code> with the target URL you wish to scan.</p>
+      </section>
+
+      <section id="changelog">
+        <h2>Changelog</h2>
+        <div class="changelog">
+          <h4>v0.0.1 — Initial Release</h4>
+          <p>Initial v0 release: core scanning modules (xss, sqli, headers, admin panel detection), CLI scanner, basic report-ready output folder.</p>
+        </div>
+      </section>
+
+      <section id="license">
+        <h2>License</h2>
+        <p>This project is distributed under the MIT License — see the LICENSE file in the repository.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>For questions, contributions, or bug reports, visit the project repository or contact the developers through GitHub issues.</p>
+      </section>
+    </div>
+
+    <aside>
+      <div class="sidebar">
+        <div class="toc">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#installation">Installation</a></li>
+            <li><a href="#usage">Usage</a></li>
+            <li><a href="#changelog">Changelog</a></li>
+            <li><a href="#license">License</a></li>
+          </ul>
+        </div>
+
+        <div class="sidebar-section">
+          <button class="sidebar-btn" onclick="window.open('https://github.com/paragishere/ScanIt', '_blank')">View on GitHub</button>
+          <button class="sidebar-btn" onclick="downloadHTML()" style="background-color: #666; margin-top: 0.5rem;">Download HTML</button>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>Quick Commands</h3>
+          <div class="code-block" style="margin-bottom: 0.5rem; position: relative;">
+            <button class="copy-btn" data-code="python scanner.py https://example.com" style="top: 0.5rem; right: 0.5rem;">Copy</button>
+            <code style="font-size: 0.8rem;">python scanner.py https://example.com</code>
+          </div>
+          <div class="responsible-note" style="margin-bottom: 0; background-color: #f0f0f0; border-left-color: #999;">
+            <strong style="color: #333;"># Use responsibly — authorized testing only</strong>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3>v0.0.1 Release</h3>
+          <p class="sidebar-text">This is the initial release of ScanIt. Core functionality includes SQL Injection detection, XSS scanning, HTTP header analysis, and admin panel exposure detection.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 ScanIt — Web Vulnerability Scanner. Developed by Parag Malvi & Pushpraj Singh Jhala, IPS Academy — Department of Cybersecurity. Licensed under MIT.</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('active');
+      hamburger.setAttribute('aria-expanded', hamburger.classList.contains('active'));
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Update active nav link on scroll
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop - 200) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === '#' + current) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // Copy to clipboard functionality
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const code = this.getAttribute('data-code');
+        navigator.clipboard.writeText(code).then(() => {
+          const originalText = this.textContent;
+          this.textContent = 'Copied!';
+          this.classList.add('copied');
+          setTimeout(() => {
+            this.textContent = originalText;
+            this.classList.remove('copied');
+          }, 2000);
+        }).catch(() => {
+          alert('Failed to copy. Please try again.');
+        });
+      });
+    });
+
+    // Download HTML function
+    function downloadHTML() {
+      const htmlContent = document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'scanit_v0_installation.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // Set initial active nav link
+    document.querySelector('.nav-links a[href="#overview"]').classList.add('active');
+  </script>
+</body>
+</html>
